@@ -1,0 +1,33 @@
+/* Meydan ekranları. Renk ve düğmeler stil.css'ten gelir */
+/* davet, dükkanın da üstünde görünsün */
+#meydan{position:relative;z-index:4}
+#meydan input,#meydan textarea{font:inherit;color:var(--m);background:#fff;border:3.5px solid var(--m);border-radius:13px;min-width:0;width:100%;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:auto;outline-offset:2px}
+#meydan input:focus-visible,#meydan textarea:focus-visible{outline:4px solid var(--a)}#meydan ::placeholder{color:#7d6c8c;opacity:1}
+#meydan .panel{gap:12px;max-height:100%;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}#meydan .panel>*{flex-shrink:0}#meydan .panel>.ikinci{flex:none;width:100%}#meydan p{font-size:16px;line-height:1.25;text-wrap:balance}#meydan p:empty{display:none}
+#meydan b,#meydan strong,#meydan em{font-weight:400;font-style:normal}
+.mForma{overflow:visible}.mForma text{font-family:Titan,sans-serif}
+#mHafta{display:grid;gap:7px;background:#ffe0a6;border:4px solid var(--m);border-radius:18px;padding:11px 13px 15px}#mHafta .ana{margin-top:4px;min-height:52px;font-size:24px}
+.mUst{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.mUst b{font-size:19px;line-height:1.1}.mUst small{font-size:14px;white-space:nowrap;color:var(--k);background:var(--mor);border-radius:9px;padding:4px 8px}#mNe,#mEn{text-align:left}#mEn{color:#5b4a6b}
+.mKod{display:grid;gap:7px;text-align:left}.mKod label{font-size:16px}.mKod input{flex:2.6!important;height:50px;padding:0 11px;font-size:17px}.mKod .ikinci{flex:1}#mHata{color:#b02418}
+.mKart{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;text-align:left;background:#ffe0a6;border:4px solid var(--m);border-radius:18px;padding:9px 13px 9px 9px}.mKart>i{width:52px;height:52px}.mKart span{min-width:0;display:grid;gap:3px}.mKart b{font-size:22px;line-height:1.1;overflow-wrap:anywhere}.mKart small{font-size:14px;line-height:1.15;color:#5b4a6b}.mKart strong{font-size:44px;line-height:1;color:var(--t);-webkit-text-stroke:5px var(--m);paint-order:stroke fill}
+.mKart input{height:44px;padding:0 9px;font-size:18px}.mKart .bos,#sIki .bos{color:var(--mor);padding:8px}
+#gVar,#gYok{display:grid;gap:11px}#gKod{font-size:16px;line-height:1.25;padding:8px 10px;resize:none;display:block;overflow-wrap:anywhere;word-break:break-word}#gKisa{color:#5b4a6b;font-size:15px!important}#gKisa b{display:block;font-size:20px;letter-spacing:1px;color:var(--m);user-select:text;-webkit-user-select:text}
+/* sonuç */
+#sBas{font-size:36px!important}#sIki{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}#sIki>div{display:grid;justify-items:center;gap:3px;padding:9px 4px 10px;border:4px solid #0000;border-radius:18px}#sIki>.v{background:#ffe0a6;border-color:var(--m)}#sIki i{width:62px;height:62px}#sIki i.bos{padding:11px}#sIki span{font-size:17px;line-height:1.1;overflow-wrap:anywhere}#sIki b{font-size:50px;line-height:1;color:#6b5a7a}#sIki .v b{color:var(--t)}#sIki:has(>em[hidden]){grid-template-columns:minmax(0,170px);justify-content:center}#sIki em{font-size:30px}
+#sFark{font-size:19px!important;color:var(--mor)}#sYil{font-size:19px!important}
+#sonMeydan{flex:none;display:flex;align-items:center;justify-content:center;gap:8px}#sonMeydan i{width:21px;height:21px;color:#c8442b}
+/* oyun içi rakip */
+#mRakip{position:absolute;left:50%;top:calc(100% + 17px);transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:36px;padding:0 11px 0 5px;white-space:nowrap;font-size:17px;line-height:1;color:var(--m);background:var(--k);border:3px solid var(--m);border-radius:13px;box-shadow:0 3px 0 var(--m)}
+#mRakip i{width:26px;height:26px}#mRakip i.bos{width:20px;height:20px;margin-left:4px;color:var(--mor)}#mRakip b{font-weight:400;font-size:22px;min-width:26px;text-align:right;color:var(--mor)}#mRakip b.z{animation:z .3s}#mRakip.onde{background:#ff8a6b}#mRakip.onde b{color:var(--m)}#mRakip.geride{background:#a9ecdf}#mRakip.geride b{color:var(--m)}#mRakip.son b::after{content:' ' attr(data-son);font-size:14px}
+#mPerde i{position:fixed;top:0;bottom:0;width:var(--g);background:var(--gok);border:0 solid var(--m);pointer-events:none}#mPerde i:first-child{left:0;border-right-width:5px}#mPerde i:last-child{right:0;border-left-width:5px}
+@media (max-width:380px){.mUst b{font-size:18px}}
+@media (max-height:700px){#meydan .panel{padding:13px 16px 17px;gap:9px}#gKod{font-size:16px}#gVar{gap:8px}}
+@media (orientation:landscape) and (max-height:480px){#meydan .panel{width:min(480px,100%);gap:8px}#sBas{font-size:27px!important}#sIki i{width:38px;height:38px}#sIki i.bos{padding:6px}#sIki b{font-size:36px}#sIki>div{padding:4px}#mRakip{height:31px;top:calc(100% + 15px)}#gKod{height:66px}#gKisa b{display:inline;font-size:16px;letter-spacing:0}#pGonder .panel{padding-block:9px 12px;gap:6px}#gVar{gap:6px}#pGonder .mKart{padding-block:4px}#pGonder h2{font-size:21px}#pMeydan .panel{padding-block:9px 14px;width:min(700px,100%);display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:16px}#pMeydan h2{grid-column:1/-1;font-size:22px}#pMeydan #mHafta{grid-area:2/2/4/3}#pMeydan .mKod{grid-area:2/1}#mNasil{grid-area:3/1}#pMeydan .panel>.ikinci{grid-column:1/-1;max-width:320px;justify-self:center}#pMeydan .panel:has(#mHafta[hidden]) .mKod{grid-column:1/-1}#mHafta{padding-block:8px 11px;gap:4px}#mHafta .ana{min-height:46px}#sonMeydan{min-height:44px}#son .panel{max-height:100%;overflow:auto}}
+/* adını yazarken (telefon): yalnız forma, kutu, sayaç ve Tamam; klavyenin hemen üstünde. Yeri klavye.js verir */
+#gTamam,.gSay{display:none}
+#pGonder.yaziyor{inset:auto 0 auto 0;top:var(--yt);height:var(--yh);place-items:end center;padding-bottom:10px;background:#1b0f2bf2;box-shadow:0 0 0 100vmax #1b0f2bf2;animation:none}
+#pGonder.yaziyor .panel{padding:7px 7px 7px;border-width:4px;border-radius:21px;width:min(460px,100%);box-shadow:0 5px 0 var(--m)}
+#pGonder.yaziyor :is(h2,#gNot,#gKod,#gKopya,#gYalniz,#gKisa,#gYer,#gPuan,.panel>.ikinci){display:none}
+#pGonder.yaziyor .mKart{grid-template-columns:44px 1fr 108px;gap:7px;padding:0;border:0;background:none}#pGonder.yaziyor .mKart>i{width:44px;height:44px}
+#pGonder.yaziyor .mKart span{position:relative}#pGonder.yaziyor #gAd{height:50px;padding-right:50px;font-size:19px}#pGonder.yaziyor .gSay{display:block;position:absolute;right:11px;top:17px;font-size:14px;line-height:1.2;text-decoration:none;color:#6b5a7b;pointer-events:none}
+#pGonder.yaziyor #gTamam{display:flex;min-height:50px;padding:0 6px;font-size:21px;border-radius:15px;box-shadow:0 3px 0 var(--m)}

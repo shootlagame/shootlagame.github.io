@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Shootla</title>
+<link rel="icon" href="simge.png"><link rel="apple-touch-icon" href="simge.png">
+<meta property="og:title" content="Shootla"><meta property="og:type" content="website"><meta property="og:url" content="https://shootlagame.github.io/"><meta property="og:image" content="https://shootlagame.github.io/onizleme.png"><meta property="og:description" content="Street Basketball">
+<meta name="claude:search" content="Shootla, telefonda ve bilgisayarda oynanan sokak basketbolu oyunu. Geri çekip bırakarak şut atarsın; her baskette pota yer değiştirir, süre uzar, savunmacılar gelir. Beş kip: tek kişilik Son Saniye, sekiz bilgisayar rakibine karşı şut ve blok karşılaşması, her hafta değişen ortak saha, her üç baskette kuralın değiştiği Çılgın kurallar (dev pota, dev top, Ay, fırtına, uçan pota ve daha fazlası), süresiz serbest atış. Dokuz karakter ve süper güçleri, yedi saha görünüşü, dükkanda forma, isim, numara, top ve iz seçimi, Mahalle ile Efsane arası rank, başarımlar, görevler, günlük ödül, arkadaşa meydan okuma bağlantısı. Yalnız görünüş açılır, güç satılmaz; ilerleme cihazda kalır.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#2b2a6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shootla">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="ogretici.css">
+<style>.cizgiYazi{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}.cizgiYazi canvas{display:block;opacity:0;will-change:transform,opacity}</style>
+<link rel="stylesheet" href="mac.css">
+<link rel="stylesheet" href="rank.css">
+<link rel="stylesheet" href="gunluk.css">
+<link rel="stylesheet" href="soyunma.css">
+<link rel="stylesheet" href="meydan.css">
+<link rel="stylesheet" href="kip.css">
+</head>
+<body>
+<canvas id="c" data-t-l="ev.saha"></canvas>
+<div id="payOlc" aria-hidden="true"></div>
+
+<!-- oyun içi -->
+<div id="oyunUst" hidden>
+  <div id="sol" class="kon"><span id="puan">0</span><span id="seri"></span><b id="seriNot"></b></div>
+  <div id="saat"><div id="sure" role="timer">24</div><div id="seriTop" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><b id="sureEk" class="kon" aria-hidden="true"></b></div>
+  <button id="dur" class="yuv" data-t-l="genel.duraklat"></button>
+</div>
+<div id="sozler" aria-hidden="true"></div>
+<div id="bildiri" role="status"></div>
+<button id="super" hidden><i></i><b></b><span></span></button>
+<div id="kipCip" hidden></div>
+<div id="kipGiris" role="status" hidden><i></i><p><b></b><span></span></p></div>
+<p id="ipucu" class="kon" data-t="oyun.ipucu" hidden></p>
+<div id="el" aria-hidden="true" hidden><svg viewBox="0 0 120 120"><path id="elYol" d="M60 60" /><g><circle cx="60" cy="60" r="17"/><path d="M54 62v46c-9-8-15-10-19-6-3 3-1 7 4 13l15 19c4 5 9 7 17 7h9c12 0 19-7 19-20V92c0-6-9-7-10-1 0-8-10-9-11-2 0-8-11-8-12-1V62c0-8-12-8-12 0z"/></g></svg></div>
+
+<!-- ana sayfa -->
+<main id="ev" hidden>
+  <header id="evUst">
+    <div class="cip" id="evYildiz" data-t-l="genel.yildizlarin"><i></i><b>0</b></div>
+    <div class="cip" id="evElmas" data-t-l="genel.elmaslarin"><i></i><b>0</b></div>
+    <span class="bos"></span>
+    <button id="evAyar" class="yuv" data-t-l="ayar.baslik"></button>
+  </header>
+  <div id="evBas"><h1 class="logo" aria-label="Shootla"><b>Sh</b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ff7a2c" stroke="#1b0f2b" stroke-width="6"/><path d="M3 24h42M24 3v42M9 9c8 9 8 21 0 30M39 9c-8 9-8 21 0 30" fill="none" stroke="#1b0f2b" stroke-width="3.4"/><path d="M12 15c2-4 5-6 9-7" fill="none" stroke="#ffd0a0" stroke-width="3.4" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ff7a2c" stroke="#1b0f2b" stroke-width="6"/><path d="M3 24h42M24 3v42M9 9c8 9 8 21 0 30M39 9c-8 9-8 21 0 30" fill="none" stroke="#1b0f2b" stroke-width="3.4"/><path d="M12 15c2-4 5-6 9-7" fill="none" stroke="#ffd0a0" stroke-width="3.4" stroke-linecap="round"/></svg><b>t</b><b class="la">la</b></h1><p id="evRekor" class="kon"></p></div>
+  <div id="evOrta"><button id="bSaha"><i></i><span data-t="ev.sahaSec"></span></button><button id="bNasil" class="yuv" data-t-l="genel.nasil">?</button><button id="onceki" class="yuv ok" data-t-l="ev.onceki"></button><button id="sonraki" class="yuv ok" data-t-l="ev.sonraki"></button></div>
+  <div id="evAlt">
+    <div id="kart">
+      <div id="noktalar" aria-hidden="true"></div>
+      <h2 id="kAd"></h2><p id="kSoz"></p>
+      <ul id="kBar" data-t-l="ev.ozellik"></ul>
+      <p id="kSuper"><i></i><span></span></p>
+    </div>
+    <div id="evOyna"><button id="oyna" class="ana"></button><button id="bKip"></button><button id="bKod" class="ikinci" data-t="ev.kodGir"></button></div>
+    <nav id="evAra">
+      <button id="bDukkan"><i></i><span data-t="ev.dukkan"></span></button>
+      <button id="bGorev"><i></i><span data-t="ev.gorevler"></span></button>
+      <button id="bRank"><i></i><span data-t="ev.rank"></span></button>
+    </nav>
+  </div>
+</main>
+
+<!-- paneller -->
+<div id="pKip" class="ortu" hidden><section class="panel"><h2 data-t="kip.baslik"></h2><div id="kipler"></div><div class="sira"><button id="kipRakip" class="ikinci" data-t="kip.rakipSec"></button><button id="kipKod" class="ikinci" data-t="ev.kodGir"></button><button class="ikinci" data-kapat data-t="genel.kapat"></button></div></section></div>
+<div id="pGorev" class="ortu" hidden><section class="panel"><h2 data-t="ev.gorevler"></h2><div id="gorevler"></div><button class="ikinci" data-kapat data-t="genel.kapat"></button></section></div>
+<div id="pAyar" class="ortu" hidden><section class="panel"><h2 data-t="ayar.baslik"></h2>
+  <div class="sira"><button id="ayarSes" class="ikinci ayar"></button><button id="ayarTit" class="ikinci ayar"></button></div>
+  <h3 id="ayarDil" data-t="ayar.dil"></h3><div id="diller" role="radiogroup" aria-labelledby="ayarDil"></div>
+  <button id="ayarOlcum" class="ikinci" data-t="olcum.dugme" hidden></button>
+  <div class="sira"><button id="ayarNasil" class="ikinci" data-t="genel.nasil"></button><button class="ikinci" data-kapat data-t="genel.kapat"></button></div></section></div>
+<div id="pTanit" class="ortu" hidden><section class="panel"><div id="tanResim"></div><h2 id="tanAd"></h2><ol id="tanAdim"></ol><button id="tanBasla" class="ana" data-t="kip.basla"></button><button class="ikinci" data-kapat data-t="kip.geri"></button></section></div>
+<div id="pOlcum" class="ortu" hidden><section class="panel"><h2 data-t="olcum.dugme"></h2><p id="olNot"></p><textarea id="olMetin" readonly data-t-l="olcum.dugme"></textarea><button id="olGonder" class="ana"></button><button class="ikinci" data-kapat data-t="genel.kapat"></button></section></div>
+<div id="pDur" class="ortu" hidden><section class="panel"><h2 data-t="dur.baslik"></h2><button id="devam" class="ana" data-t="dur.devam"></button>
+  <div class="sira"><button id="yeniden" class="ikinci" data-t="dur.bastan"></button><button id="durEv" class="ikinci" data-t="genel.anaSayfa"></button></div>
+  <div class="sira"><button id="durSes" class="ikinci ayar"></button><button id="durTit" class="ikinci ayar"></button></div></section></div>
+<div id="son" class="ortu" hidden><section class="panel">
+  <p id="sKip" hidden><i></i><span></span></p><p id="sr"></p><p id="sp">0</p>
+  <div id="sAz" hidden><span></span><u><s></s></u></div>
+  <div id="sy"></div>
+  <button id="tekrar" class="ana" data-t="genel.tekrar"></button>
+  <div class="sira" id="sonSira"><button id="sonEv" class="ikinci" data-t="genel.anaSayfa"></button></div>
+  <button id="sAyr" aria-expanded="false" aria-controls="sAyrIc"></button>
+  <div id="sAyrIc" hidden><p id="sb"></p><div id="sh"></div></div></section></div>
+
+<div id="bekle"><div><h1 class="logo" aria-label="Shootla"><b>Sh</b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ff7a2c" stroke="#1b0f2b" stroke-width="6"/><path d="M3 24h42M24 3v42M9 9c8 9 8 21 0 30M39 9c-8 9-8 21 0 30" fill="none" stroke="#1b0f2b" stroke-width="3.4"/><path d="M12 15c2-4 5-6 9-7" fill="none" stroke="#ffd0a0" stroke-width="3.4" stroke-linecap="round"/></svg><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#ff7a2c" stroke="#1b0f2b" stroke-width="6"/><path d="M3 24h42M24 3v42M9 9c8 9 8 21 0 30M39 9c-8 9-8 21 0 30" fill="none" stroke="#1b0f2b" stroke-width="3.4"/><path d="M12 15c2-4 5-6 9-7" fill="none" stroke="#ffd0a0" stroke-width="3.4" stroke-linecap="round"/></svg><b>t</b><b class="la">la</b></h1><p class="kon altAd" data-t="genel.altAd">Sokak basketbolu</p></div></div>
+<script type="module" src="dil.js"></script>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>

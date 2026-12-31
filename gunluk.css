@@ -1,0 +1,37 @@
+/* Günlük ödül: hediye düğmesi ve yedi günlük yol. Oyunun renk değişkenlerini kullanır (stil.css'ten sonra yüklenir) */
+#bGunluk{position:relative}#ev #bGunluk svg{width:33px;height:33px;stroke-width:3.4}
+#bGunluk b{position:absolute;top:-5px;right:-5px;width:18px;height:18px;border-radius:50%;background:var(--t);border:3px solid var(--m)}
+#bGunluk.var{background:var(--a)}#bGunluk.var svg{animation:gunSalla 3.2s 1s infinite}@keyframes gunSalla{0%,82%,100%{transform:none}85%,93%{transform:rotate(-13deg) scale(1.12)}89%,97%{transform:rotate(13deg) scale(1.12)}}
+
+#pGunluk{display:block;background:none;z-index:5;pointer-events:auto;overflow:hidden}#pGunluk.duz{background:#1b0f2b8c}
+/* Oyna düğmesinin olduğu yer aydınlık kalır; gerisi onun gölgesiyle kararır */
+#gunOyna{position:absolute;border-radius:20px;box-shadow:0 0 0 200vmax #1b0f2b8c}
+#gunYer{position:absolute;display:grid;place-items:center;align-content:center}
+#gunKart{position:relative;width:min(400px,100%);transform:scale(var(--ol,1));background:var(--k);color:var(--m);border:5px solid var(--m);border-radius:26px;box-shadow:0 9px 0 var(--m);padding:15px 13px 14px;text-align:center;display:flex;flex-direction:column;gap:10px;margin-bottom:9px}
+#pGunluk:not([hidden]) #gunKart{animation:gunGel .22s ease-out}@keyframes gunGel{from{transform:translateY(18px) scale(calc(var(--ol,1)*.94))}}
+#gunKart h2{font-size:29px;line-height:1.05;color:var(--mor)}#gunSoz{font-size:15.5px;line-height:1.2;min-height:19px;margin-top:-5px}
+#gunDonus{display:flex;align-items:center;gap:8px;text-align:left;font-size:15px;line-height:1.2;padding:6px 10px;color:var(--k);background:var(--mor);border:3.5px solid var(--m);border-radius:14px}#gunDonus i{width:30px;height:30px;flex:none}
+#gunYol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:11px 9px}
+#gunYol li{position:relative;display:flex;flex-direction:column;min-width:0;height:106px;background:#ffe0a6;border:3.5px solid var(--m);border-radius:15px;box-shadow:0 3px 0 var(--m)}
+/* yol: günleri birbirine bağlayan kalın çizgi */
+#gunYol li:not(:nth-child(4n+1))::before{content:"";position:absolute;right:100%;margin-right:3px;top:50%;width:10px;height:6px;background:var(--m)}
+#gunYol em{font-style:normal;font-size:13px;line-height:19px;border-radius:10px 10px 0 0;background:#f3c987;border-bottom:3px solid var(--m);white-space:nowrap}
+#gunYol div{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:3px 2px}
+.gp{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}.gp i{width:35px;height:35px}.gp svg{overflow:visible}#pGunluk img{display:block;width:100%;height:100%}.gp b{font-weight:400;font-size:12.5px;line-height:1.05;max-width:70px}
+#gunYol .gp:not(:only-child) i{width:27px;height:27px}
+#gunYol .buyuk{grid-column:span 2;background:#e2c4f0}#gunYol .buyuk em{background:var(--mor);color:var(--k)}#gunYol .buyuk div{gap:10px}#gunYol .buyuk .gp i{width:42px;height:42px}#gunYol .buyuk .gp+.gp i{width:33px;height:33px}#gunYol .buyuk .gp b{max-width:118px;font-size:13px;white-space:nowrap}
+#gunYol .bugun{background:#fff;outline:4px solid var(--t);outline-offset:0;z-index:1}#gunYol .bugun em{background:var(--t);color:var(--k);text-shadow:0 1.5px 0 var(--m)}#gunYol .bugun:not(.alindi) .gp i{animation:gunNefes 1.3s infinite}@keyframes gunNefes{50%{transform:scale(1.12)}}
+#gunYol .yarin em{background:var(--su);color:var(--k);text-shadow:0 1.5px 0 var(--m)}
+#gunYol .alindi:not(.bugun){background:#ecdcc3}#gunYol .alindi:not(.bugun) div{opacity:.5}#gunYol .alindi:not(.bugun) em{background:#dcc8ab;text-align:left;padding-left:6px}
+#gunYol u{position:absolute;right:-7px;top:-8px;width:27px;height:27px;border-radius:50%;background:var(--su);border:3px solid var(--m);padding:2px}
+#gunYol .zip{animation:gunZip .45s}#gunYol .zip u{animation:gunTik .4s .1s backwards}@keyframes gunZip{30%{transform:scale(1.16)}65%{transform:scale(.96)}}@keyframes gunTik{from{transform:scale(3);opacity:0}}
+#gunAl{min-height:54px;font-size:26px;margin-top:3px}#gunAl.mor{min-height:54px}
+#gunHedef{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:7px;margin-top:5px;font-size:13.5px;line-height:1.1}#gunHedef i{width:27px;height:27px}
+#gunHedef u{position:relative;display:block;text-decoration:none;height:19px;border:3px solid var(--m);border-radius:9px;background:#e8d5bd;overflow:hidden;font-size:12.5px;line-height:13.5px}#gunHedef u s{position:absolute;inset:0 auto 0 0;background:#58c9b4}#gunHedef u b{position:relative;font-weight:400}
+#gunPat{position:fixed;width:0;height:0;pointer-events:none;z-index:2}#gunPat i{position:absolute;width:26px;height:26px}#gunPat .kg{width:12px;height:12px;border:2.5px solid var(--m);border-radius:3px}
+#gunPat s{position:absolute;width:150px;height:150px;margin:-75px;border-radius:50%;border:9px solid var(--a);animation:gunHalka .45s ease-out forwards}@keyframes gunHalka{from{transform:scale(.3)}to{transform:scale(1.5);opacity:0;border-width:1px}}
+
+/* kısa telefon: başlık ses düğmesinin yanına kadar uzanır, hediye sesin altına iner */
+@media (orientation:portrait) and (max-height:700px){#gunKart{padding:10px 11px 11px;gap:8px}#gunKart h2{font-size:26px}#gunYol li{height:96px}#gunYol{gap:10px 9px}#gunYol em{font-size:12px}#gunYol .alindi:not(.bugun) em{padding-left:4px}#gunYol .buyuk .gp b{font-size:12px}#gunYol .buyuk .gp i{width:38px;height:38px}}
+@media (orientation:landscape) and (max-height:480px){#gunYol .buyuk .gp i{width:36px;height:36px}#gunKart{padding:8px 12px 10px;gap:6px}#gunKart h2{font-size:23px}#gunSoz{font-size:14.5px;margin-top:-3px}#gunYol li{height:88px}#gunAl,#gunAl.mor{min-height:48px;font-size:23px}#gunHedef{margin-top:3px}#gunKart.donuslu #gunSoz,#gunKart.donuslu #gunHedef{display:none}#gunDonus{padding:3px 10px}}
+@media (prefers-reduced-motion:reduce){#bGunluk.var svg,#gunYol .bugun .gp i,#gunYol .zip,#gunYol .zip u,#pGunluk:not([hidden]) #gunKart{animation:none!important}}
